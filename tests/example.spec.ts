@@ -21,3 +21,21 @@ test("Get all articles", async ({ request }) => {
   expect(articlesResponseJson.articles.length).toBeLessThanOrEqual(10);
   expect(articlesResponseJson.articles.length).toEqual(10);
 });
+
+test("Create a new article", async ({ request }) => {
+  const tokenResponse = await request.post(
+    "https://conduit-api.bondaracademy.com/api/users/login",
+    {
+      data: {
+        user: {
+          email: "TechieConso@gmail.com",
+          password: "TechieConso123",
+        },
+      },
+    },
+  );
+
+  const tokenResponseJson = await tokenResponse.json();
+  const authToken = tokenResponseJson.user.token;
+  console.log(authToken);
+});
